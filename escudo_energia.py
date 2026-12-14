@@ -15,3 +15,8 @@ class EscudoEnergia:
     def integridade(self, dados): return hashlib.sha256(dados.encode()).hexdigest()
 if __name__=="__main__":
     e=EscudoEnergia(); print(e.analisar("1.1.1.1","desligar rede","ia"))
+# Integração Escudo Anti-Hacker
+try:
+    from escudo import Escudo as EscudoAntiHacker
+except ImportError:
+    EscudoAntiHacker=None
